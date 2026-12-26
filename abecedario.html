@@ -12,12 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Hojas de estilo modulares -->
-  <link rel="stylesheet" href="/src/css/style.css" />
-  <link rel="stylesheet" href="/src/css/traductor.css" />
-  <link rel="stylesheet" href="/src/css/navbar.css" />
+  <link rel="stylesheet" href="./src/css/style.css" />
+  <link rel="stylesheet" href="./src/css/traductor.css" />
+  <link rel="stylesheet" href="./src/css/navbar.css" />
 
   <!-- Barra de navegación inferior compartida -->
-  <script type="module" src="/src/js/navbar.js"></script>
+  <script type="module" src="./src/js/navbar.js"></script>
 
   <!-- Dependencias MediaPipe Hands -->
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
@@ -28,7 +28,7 @@
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
 
   <!-- Lógica de inferencia 3D y voz -->
-  <script type="module" src="/src/js/app.js"></script>
+  <script type="module" src="./src/js/app.js"></script>
 </head>
 <body>
   <div class="app-container app-container--workspace app-container--with-nav">
@@ -55,7 +55,7 @@
     <!-- Consejo rápido del Cóndor (desplegable bajo demanda) -->
     <aside id="condor-quick-tip" class="quick-tip-banner" hidden>
       <div class="mini-condor-box" aria-hidden="true">
-        <img src="/images/condor_logo.jpg" alt="Cóndor guía LSEC" class="mini-condor-img" />
+        <img src="./images/condor_logo.jpg" alt="Cóndor guía LSEC" class="mini-condor-img" />
       </div>
       <span><strong>Tip de tu guía:</strong> Buena luz, centra tu mano en el marco y mantén la seña 1 segundo antes de pulsar <strong>+ Letra</strong>.</span>
       <button type="button" class="quick-tip-close" onclick="alternarConsejoCondor()" aria-label="Cerrar consejo">✕</button>
@@ -88,7 +88,7 @@
     <!-- Tarjeta de Detección + Mini-Avatar Panorámico del Cóndor -->
     <section class="detection-card" aria-live="polite" aria-label="Resultado de detección">
       <div class="mini-condor-box">
-        <img src="/images/condor_logo.jpg" alt="Cóndor guía LSEC" class="mini-condor-img" />
+        <img src="./images/condor_logo.jpg" alt="Cóndor guía LSEC" class="mini-condor-img" />
       </div>
 
       <div class="detection-details">
