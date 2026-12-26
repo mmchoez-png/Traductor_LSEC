@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/Traductor_LSEC/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
