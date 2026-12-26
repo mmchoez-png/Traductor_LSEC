@@ -7,10 +7,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="css/cartas.css" />
-  <link rel="stylesheet" href="css/navbar.css" />
-  <script src="navbar.js" defer></script>
+  <link rel="stylesheet" href="/src/css/style.css" />
+  <link rel="stylesheet" href="/src/css/cartas.css" />
+  <link rel="stylesheet" href="/src/css/navbar.css" />
+  <script type="module" src="/src/js/navbar.js"></script>
+  <style>
+    .flip-sign-img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      margin-bottom: 10px;
+    }
+    .sign-row-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 2px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
 </head>
 <body>
   <div class="app-container app-container--with-nav">
@@ -37,7 +58,7 @@
       </button>
     </section>
 
-    <!-- Banner de Práctica (inspirado en "Let's put it into practice") -->
+    <!-- Banner de Práctica -->
     <a id="practice-banner-link" href="abecedario.html" class="practice-banner">
       <div class="practice-banner-text">
         <strong>¡Ponlo en práctica!</strong>
@@ -87,7 +108,7 @@
 
             <div class="flip-back-body">
               <div class="mini-condor-box mini-condor-box--sm">
-                <img src="images/condor_logo.jpg" alt="Cóndor guía" class="mini-condor-img" />
+                <img src="/images/condor_logo.jpg" alt="Cóndor guía" class="mini-condor-img" />
               </div>
               <h3 id="card-back-title" class="flip-back-title">Cómo hacer la seña "A"</h3>
               <p id="card-back-desc" class="flip-back-desc">
@@ -135,36 +156,36 @@
   <script>
     const MAZOS_LSEC = {
       abecedario: [
-        { term: "A", emoji: "✊", sub: "Vocal • Mano cerrada", desc: "Cierra los cuatro dedos sobre la palma y apoya el pulgar recto al costado del índice." },
-        { term: "B", emoji: "🖐️", sub: "Consonante • Palma abierta", desc: "Extiende los cuatro dedos juntos hacia arriba y dobla el pulgar cruzando el centro de la palma." },
-        { term: "C", emoji: "🤏", sub: "Consonante • Forma curva", desc: "Curva todos los dedos y el pulgar formando claramente la silueta de una letra C." },
-        { term: "CH", emoji: "✌️", sub: "Dígrafo LSEC", desc: "Extiende índice y medio juntos formando una C abierta con el pulgar hacia el frente." },
-        { term: "D", emoji: "☝️", sub: "Consonante • Índice arriba", desc: "Levanta el dedo índice recto y une las yemas del pulgar con los dedos medio, anular y meñique." },
-        { term: "E", emoji: "✊", sub: "Vocal • Dedos flexionados", desc: "Flexiona las puntas de los cuatro dedos sobre el pulgar doblado contra la palma." },
-        { term: "F", emoji: "👌", sub: "Consonante • Pinza", desc: "Une la yema del índice con el pulgar formando un círculo y extiende los otros tres dedos." },
-        { term: "G", emoji: "👉", sub: "Consonante • Horizontal", desc: "Apunta el índice y el pulgar paralelos hacia un lado manteniendo los demás dedos cerrados." },
-        { term: "H", emoji: "👉", sub: "Consonante • Doble horizontal", desc: "Extiende índice y medio juntos en posición horizontal con el pulgar recogido." },
-        { term: "I", emoji: "🤙", sub: "Vocal • Meñique arriba", desc: "Cierra la mano en puño y levanta únicamente el dedo meñique recto hacia arriba." },
-        { term: "J", emoji: "🤙", sub: "Consonante • Con movimiento", desc: "Con el meñique levantado como en la I, traza en el aire la curva de una J hacia abajo." },
-        { term: "K", emoji: "✌️", sub: "Consonante", desc: "Levanta índice y medio en V y apoya la yema del pulgar entre ambos dedos." },
-        { term: "L", emoji: "👆", sub: "Consonante • Ángulo recto", desc: "Extiende el índice hacia arriba y el pulgar hacia un lado formando una L." },
-        { term: "LL", emoji: "👆", sub: "Dígrafo LSEC • Deslizamiento", desc: "Forma la letra L y realiza un breve desplazamiento lateral hacia afuera." },
-        { term: "M", emoji: "✊", sub: "Consonante • Tres dedos", desc: "Pasa los dedos índice, medio y anular doblados por encima del dedo pulgar." },
-        { term: "N", emoji: "✊", sub: "Consonante • Dos dedos", desc: "Pasa los dedos índice y medio doblados por encima del pulgar." },
-        { term: "Ñ", emoji: "✊", sub: "Consonante • Vibración", desc: "Realiza la postura de la N y añade un leve movimiento oscilante de muñeca." },
-        { term: "O", emoji: "👌", sub: "Vocal • Óvalo cerrado", desc: "Une las puntas de todos los dedos con el pulgar formando un óvalo cerrado." },
-        { term: "P", emoji: "👇", sub: "Consonante • Hacia abajo", desc: "Igual que la posición de la K, pero inclinando la muñeca para apuntar hacia abajo." },
-        { term: "Q", emoji: "👇", sub: "Consonante • Pinza abajo", desc: "Apunta el índice y el pulgar hacia abajo como una G invertida." },
-        { term: "R", emoji: "🤞", sub: "Consonante • Dedos cruzados", desc: "Levanta el dedo índice y cruza el dedo medio por detrás de él." },
-        { term: "RR", emoji: "🤞", sub: "Dígrafo LSEC • Vibración", desc: "Mantén los dedos cruzados de la R y realiza un movimiento corto hacia el costado." },
-        { term: "S", emoji: "✊", sub: "Consonante • Puño frontal", desc: "Cierra todos los dedos en puño y cruza el pulgar por delante de los dedos." },
-        { term: "T", emoji: "✊", sub: "Consonante • Pulgar entre dedos", desc: "Cierra el puño colocando el pulgar asomado entre el índice y el dedo medio." },
-        { term: "U", emoji: "✌️", sub: "Vocal • Dos dedos juntos", desc: "Levanta los dedos índice y medio completamente juntos y rectos hacia arriba." },
-        { term: "V", emoji: "✌️", sub: "Consonante • Separados", desc: "Levanta índice y medio separados formando una V." },
-        { term: "W", emoji: "🤟", sub: "Consonante • Tres dedos", desc: "Levanta índice, medio y anular separados mientras el pulgar sujeta el meñique." },
-        { term: "X", emoji: "☝️", sub: "Consonante • Gancho", desc: "Dobla el dedo índice en forma de gancho con el resto de la mano cerrada." },
-        { term: "Y", emoji: "🤙", sub: "Consonante • Pulgar y meñique", desc: "Extiende simultáneamente el pulgar y el meñique dejando los tres dedos centrales doblados." },
-        { term: "Z", emoji: "☝️", sub: "Consonante • Trazo en aire", desc: "Con el dedo índice extendido, dibuja en el aire el recorrido de una Z." }
+        { term: "A", emoji: "✊", img: "/images/senas/a.jpg", sub: "Vocal • Mano cerrada", desc: "Cierra los cuatro dedos sobre la palma y apoya el pulgar recto al costado del índice." },
+        { term: "B", emoji: "🖐️", img: "/images/senas/b.jpg", sub: "Consonante • Palma abierta", desc: "Extiende los cuatro dedos juntos hacia arriba y dobla el pulgar cruzando el centro de la palma." },
+        { term: "C", emoji: "🤏", img: "/images/senas/c.jpg", sub: "Consonante • Forma curva", desc: "Curva todos los dedos y el pulgar formando claramente la silueta de una letra C." },
+        { term: "CH", emoji: "✌️", img: "/images/senas/ch.jpg", sub: "Dígrafo LSEC", desc: "Extiende índice y medio juntos formando una C abierta con el pulgar hacia el frente." },
+        { term: "D", emoji: "☝️", img: "/images/senas/d.jpg", sub: "Consonante • Índice arriba", desc: "Levanta el dedo índice recto y une las yemas del pulgar con los dedos medio, anular y meñique." },
+        { term: "E", emoji: "✊", img: "/images/senas/e.jpg", sub: "Vocal • Dedos flexionados", desc: "Flexiona las puntas de los cuatro dedos sobre el pulgar doblado contra la palma." },
+        { term: "F", emoji: "👌", img: "/images/senas/f.jpg", sub: "Consonante • Pinza", desc: "Une la yema del índice con el pulgar formando un círculo y extiende los otros tres dedos." },
+        { term: "G", emoji: "👉", img: "/images/senas/g.jpg", sub: "Consonante • Horizontal", desc: "Apunta el índice y el pulgar paralelos hacia un lado manteniendo los demás dedos cerrados." },
+        { term: "H", emoji: "👉", img: "/images/senas/h.jpg", sub: "Consonante • Doble horizontal", desc: "Extiende índice y medio juntos en posición horizontal con el pulgar recogido." },
+        { term: "I", emoji: "🤙", img: "/images/senas/i.jpg", sub: "Vocal • Meñique arriba", desc: "Cierra la mano en puño y levanta únicamente el dedo meñique recto hacia arriba." },
+        { term: "J", emoji: "🤙", img: "/images/senas/j.jpg", sub: "Consonante • Con movimiento", desc: "Con el meñique levantado como en la I, traza en el aire la curva de una J hacia abajo." },
+        { term: "K", emoji: "✌️", img: "/images/senas/k.jpg", sub: "Consonante", desc: "Levanta índice y medio en V y apoya la yema del pulgar entre ambos dedos." },
+        { term: "L", emoji: "👆", img: "/images/senas/l.jpg", sub: "Consonante • Ángulo recto", desc: "Extiende el índice hacia arriba y el pulgar hacia un lado formando una L." },
+        { term: "LL", emoji: "👆", img: "/images/senas/ll.jpeg", sub: "Dígrafo LSEC • Deslizamiento", desc: "Forma la letra L y realiza un breve desplazamiento lateral hacia afuera." },
+        { term: "M", emoji: "✊", img: "/images/senas/m.jpeg", sub: "Consonante • Tres dedos", desc: "Pasa los dedos índice, medio y anular doblados por encima del dedo pulgar." },
+        { term: "N", emoji: "✊", img: "/images/senas/n.jpg", sub: "Consonante • Dos dedos", desc: "Pasa los dedos índice y medio doblados por encima del pulgar." },
+        { term: "Ñ", emoji: "✊", img: "/images/senas/ñ.jpeg", sub: "Consonante • Vibración", desc: "Realiza la postura de la N y añade un leve movimiento oscilante de muñeca." },
+        { term: "O", emoji: "👌", img: "/images/senas/o.jpeg", sub: "Vocal • Óvalo cerrado", desc: "Une las puntas de todos los dedos con el pulgar formando un óvalo cerrado." },
+        { term: "P", emoji: "👇", img: "/images/senas/p.jpeg", sub: "Consonante • Hacia abajo", desc: "Igual que la posición de la K, pero inclinando la muñeca para apuntar hacia abajo." },
+        { term: "Q", emoji: "👇", img: "/images/senas/q.jpeg", sub: "Consonante • Pinza abajo", desc: "Apunta el índice y el pulgar hacia abajo como una G invertida." },
+        { term: "R", emoji: "🤞", img: "/images/senas/r.jpeg", sub: "Consonante • Dedos cruzados", desc: "Levanta el dedo índice y cruza el dedo medio por detrás de él." },
+        { term: "RR", emoji: "🤞", img: "/images/senas/rr.jpeg", sub: "Dígrafo LSEC • Vibración", desc: "Mantén los dedos cruzados de la R y realiza un movimiento corto hacia el costado." },
+        { term: "S", emoji: "✊", img: "/images/senas/s.jpeg", sub: "Consonante • Puño frontal", desc: "Cierra todos los dedos en puño y cruza el pulgar por delante de los dedos." },
+        { term: "T", emoji: "✊", img: "/images/senas/t.jpeg", sub: "Consonante • Pulgar entre dedos", desc: "Cierra el puño colocando el pulgar asomado entre el índice y el dedo medio." },
+        { term: "U", emoji: "✌️", img: "/images/senas/u.jpeg", sub: "Vocal • Dos dedos juntos", desc: "Levanta los dedos índice y medio completamente juntos y rectos hacia arriba." },
+        { term: "V", emoji: "✌️", img: "/images/senas/v.jpeg", sub: "Consonante • Separados", desc: "Levanta índice y medio separados formando una V." },
+        { term: "W", emoji: "🤟", img: "/images/senas/w.jpeg", sub: "Consonante • Tres dedos", desc: "Levanta índice, medio y anular separados mientras el pulgar sujeta el meñique." },
+        { term: "X", emoji: "☝️", img: "/images/senas/x.jpeg", sub: "Consonante • Gancho", desc: "Dobla el dedo índice en forma de gancho con el resto de la mano cerrada." },
+        { term: "Y", emoji: "🤙", img: "/images/senas/y.jpeg", sub: "Consonante • Pulgar y meñique", desc: "Extiende simultáneamente el pulgar y el meñique dejando los tres dedos centrales doblados." },
+        { term: "Z", emoji: "☝️", img: "/images/senas/z.jpeg", sub: "Consonante • Trazo en aire", desc: "Con el dedo índice extendido, dibuja en el aire el recorrido de una Z." }
       ],
       conversacion: [
         { term: "Hola", emoji: "👋", sub: "Saludo cotidiano", desc: "Lleva la mano abierta cerca de la sien o frente y muévela suavemente hacia adelante con expresión amable." },
@@ -222,7 +243,14 @@
 
       document.getElementById("card-position-label").textContent = `Carta ${indiceCarta + 1} de ${lista.length}`;
       document.getElementById("card-cat-badge").textContent = nombresCat[categoriaActual];
-      document.getElementById("card-emoji").textContent = item.emoji;
+
+      const visualEl = document.getElementById("card-emoji");
+      if (item.img) {
+        visualEl.innerHTML = `<img src="${item.img}" alt="Seña ${item.term}" class="flip-sign-img" onerror="this.parentElement.textContent='${item.emoji}'" />`;
+      } else {
+        visualEl.textContent = item.emoji;
+      }
+
       document.getElementById("card-main-term").textContent = item.term;
       document.getElementById("card-sub-hint").textContent = item.sub;
       document.getElementById("card-back-title").textContent = `Seña: "${item.term}"`;
@@ -246,10 +274,13 @@
       const cont = document.getElementById("signs-list-container");
       cont.innerHTML = lista.map((item, idx) => {
         const aprendida = aprendidas.has(`${categoriaActual}:${item.term}`);
+        const iconoHtml = item.img
+          ? `<img src="${item.img}" alt="Seña ${item.term}" class="sign-row-img" onerror="this.outerHTML='<span class=\\'sign-row-emoji\\'>${item.emoji}</span>'" />`
+          : `<span class="sign-row-emoji">${item.emoji}</span>`;
         return `
           <button type="button" class="sign-row-btn" onclick="abrirDesdeLista(${idx})">
             <span class="sign-row-left">
-              <span class="sign-row-emoji">${item.emoji}</span>
+              ${iconoHtml}
               <span class="sign-row-term">${item.term}</span>
             </span>
             <span class="sign-row-right">
