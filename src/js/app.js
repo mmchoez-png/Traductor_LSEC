@@ -142,7 +142,7 @@ async function cargarModeloAuto() {
 
     // 1. Cargar lista exacta de clases exportada por Colab
     try {
-        const res = await fetch('/models/modelo_abecedario.json');
+        const res = await fetch('./models/modelo_abecedario.json');
         if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data.classes) && data.classes.length > 0) {
@@ -156,7 +156,7 @@ async function cargarModeloAuto() {
     // 2. Inicializar sesión ONNX
     try {
         await asegurarONNXRuntime();
-        onnxSession = await ort.InferenceSession.create('/models/lsec_model.onnx', {
+        onnxSession = await ort.InferenceSession.create('./models/lsec_model.onnx', {
             executionProviders: ['wasm']
         });
         console.log("✅ Modelo ONNX (85 features) listo:", clasesLSEC);
