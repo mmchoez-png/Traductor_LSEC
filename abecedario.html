@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -29,6 +29,8 @@
 
   <!-- Lógica de inferencia 3D y voz -->
   <script type="module" src="./src/js/app.js"></script>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
 </head>
 <body>
   <div class="app-container app-container--workspace app-container--with-nav">
@@ -186,6 +188,13 @@
         }
       }
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

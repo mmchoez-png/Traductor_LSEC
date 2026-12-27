@@ -1,0 +1,18 @@
+﻿{
+  "name": "Traductor LSEC",
+  "short_name": "LSEC",
+  "description": "Asistente educativo para aprender Lengua de Señas Ecuatoriana (LSEC).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./images/condor_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
