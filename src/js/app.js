@@ -1,4 +1,4 @@
-const CLASES_DEFAULT_LSEC = [
+﻿const CLASES_DEFAULT_LSEC = [
     "A", "B", "C", "CH", "D", "E", "F", "G", "H", "I",
     "J", "K", "L", "LL", "M", "N", "O", "P", "Q", "R",
     "RR", "S", "T", "U", "V", "W", "X", "Y", "Z", "Ñ"
@@ -409,3 +409,21 @@ function leerOracion() {
     if (box && sentenceText.trim()) box.textContent = sentenceText;
     if (sentenceText.trim()) reproducirVoz(sentenceText, true);
 }
+
+window.copiarOracion = function() {
+    const texto = (typeof sentenceText === "string" ? sentenceText : "").trim();
+    if (!texto) {
+        alert("No hay texto para copiar todavía.");
+        return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+            const btn = document.getElementById("btn-copy-text");
+            if (btn) {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '<span>✅ Copiado</span>';
+                setTimeout(() => { btn.innerHTML = orig; }, 1600);
+            }
+        }).catch(() => {});
+    }
+};
