@@ -255,6 +255,7 @@
     function guardarProgreso() {
       localStorage.setItem("lsec_aprendidas", JSON.stringify([...aprendidas]));
       document.getElementById("learned-counter").textContent = `⭐ ${aprendidas.size}`;
+      actualizarBarraProgreso();
     }
 
     function seleccionarCategoria(cat, btn) {
@@ -408,9 +409,8 @@
 
     function abrirQuiz() {
       const lista = (typeof COLECCIONES !== "undefined" && COLECCIONES[categoriaActual]) ? COLECCIONES[categoriaActual] : [];
-      const conImg = lista.filter(item => item.img);
-      if (conImg.length < 4) {
-        alert("Necesitas al menos 4 señas con imagen en esta categoría para iniciar el quiz.");
+      if (lista.length < 4) {
+        alert("Necesitas al menos 4 señas en esta categoría para iniciar el quiz.");
         return;
       }
       quizAciertos = 0;
@@ -424,7 +424,7 @@
     }
 
     function siguientePreguntaQuiz() {
-      const lista = COLECCIONES[categoriaActual].filter(item => item.img);
+      const lista = COLECCIONES[categoriaActual] || [];
       quizCorrecta = lista[Math.floor(Math.random() * lista.length)];
       const opciones = [quizCorrecta];
       while (opciones.length < 4) {
@@ -434,7 +434,12 @@
       opciones.sort(() => Math.random() - 0.5);
 
       document.getElementById("quiz-stats").textContent = `✅ ${quizAciertos} · 🔥 ${quizRacha}`;
-      document.getElementById("quiz-img").src = quizCorrecta.img;
+      const imgBox = document.querySelector(".quiz-img-box");
+      if (quizCorrecta.img) {
+        imgBox.innerHTML = `<img id="quiz-img" src="${quizCorrecta.img}" alt="Seña del quiz" />`;
+      } else {
+        imgBox.innerHTML = `<div style="padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:auto;"><span style="font-size:2.4rem;">${quizCorrecta.emoji || "🤟"}</span><span style="font-size:0.86rem;color:#334155;line-height:1.35;">${quizCorrecta.desc || quizCorrecta.sub || ""}</span></div>`;
+      }
       document.getElementById("quiz-feedback").textContent = "";
       document.getElementById("quiz-next").style.display = "none";
 
